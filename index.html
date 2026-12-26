@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRIMELAB357 | 500 website templates</title>
+<meta name="description" content="500 responsive website templates by CRIMELAB357. Search by industry, style or colour, preview on any screen and download the one you like.">
+<meta name="author" content="CRIMELAB357">
+<meta name="theme-color" content="#f3f2f6">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Unbounded:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/css/showcase.css">
+<script src="assets/js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#browse">Skip to templates</a>
+
+<header class="top">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c0 8 6 14 14 14-8 0-14 6-14 14 0-8-6-14-14-14C10 16 16 10 16 2Z"/></svg><b>CRIMELAB357</b></a>
+  <nav aria-label="Main">
+    <button class="tb" id="rand" title="Open a random template"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span>Surprise me</span></button>
+    <button class="tb" id="listBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 20.500s-8-4.8-9.5-10C1.5 6.8 4 4 7 4c2.2 0 3.7 1.3 5 3 1.3-1.7 2.8-3 5-3 3 0 5.5 2.8 4.5 6.5-1.5 5.2-9.5 10-9.5 10z"/></svg><span>Shortlist</span><i id="listN">0</i></button>
+    <button class="tb sq" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <div class="wall" id="wall" aria-hidden="true"></div>
+    <div class="intro">
+      <h1>Five hundred websites. <br>One is yours.</h1>
+      <p>Search by industry, mood or colour. Try any of them on any screen, then download it.</p>
+      <form class="find" id="find" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg>
+        <input id="q0" type="search" placeholder="Try pizza, globe, luxury or green" aria-label="Search templates" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <p class="hint">Drag the wall to look around</p>
+  </section>
+
+  <section class="browse" id="browse" aria-label="Templates">
+    <aside class="rail" id="rail" aria-label="Filters">
+      <div class="railhd"><h2>Filters</h2><button id="railX" aria-label="Close filters">Done</button></div>
+      <fieldset><legend>Industry</legend><div class="ls" id="fCat"></div></fieldset>
+      <fieldset><legend>Style</legend><div class="chips" id="fMood"></div></fieldset>
+      <fieldset><legend>Colour</legend><div class="cols" id="fCol"></div></fieldset>
+      <fieldset><legend>With</legend><div class="chips" id="fFeat"></div></fieldset>
+    </aside>
+    <div class="res">
+      <div class="bar">
+        <button class="tb fbtn" id="railO"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg>Filters<i id="fN" hidden>0</i></button>
+        <label class="qs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search templates" autocomplete="off"><kbd>/</kbd></label>
+        <div class="seg" id="view" role="group" aria-label="Show as"><button data-v="d" class="on" aria-pressed="true" title="Desktop screens"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg><span class="vh">Desktop</span></button><button data-v="m" aria-pressed="false" title="Phone screens"><svg viewBox="0 0 24 24"><path d="M8 3h8v18H8zM11 18h2"/></svg><span class="vh">Phone</span></button></div>
+        <label class="dens" title="Size of the previews"><span class="vh">Size</span><input id="size" type="range" min="1" max="3" value="2" step="1"></label>
+        <label class="sort"><span class="vh">Sort</span><select id="sort"><option value="new">Newest first</option><option value="az">Name, A to Z</option><option value="mix">Shuffled</option><option value="dark">Dark first</option><option value="light">Light first</option></select></label>
+      </div>
+      <div class="state"><p id="count" aria-live="polite"></p><div id="act"></div></div>
+      <div class="grid" id="grid"></div>
+      <div class="none" id="none" hidden><div class="lt" data-l="loop:orbit"></div><h3>Nothing matches all of that</h3><p>Remove a filter, or let us pick one for you.</p><button class="cta" id="none2">Clear filters</button></div>
+      <div id="more" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div><b>CRIMELAB357</b><p>Designs and builds websites. Every template here is ours, from the first pixel to the last line.</p></div>
+  <p>Photographs from Unsplash, film from Pexels, fonts from Google Fonts. Text, names and reviews inside the templates are placeholders.</p>
+  <p>© <span id="yr">2026</span> CRIMELAB357</p>
+</footer>
+
+<div class="lab" id="lab" role="dialog" aria-modal="true" aria-label="Template preview" hidden>
+  <header>
+    <div class="who"><button class="ic" id="pv" aria-label="Previous template" title="Previous (left arrow)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ic" id="nx" aria-label="Next template" title="Next (right arrow)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div><b id="lN"></b><span id="lT"></span></div></div>
+    <div class="seg" id="dev" role="group" aria-label="Screen size"><button data-d="desktop"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg><span>Desktop</span></button><button data-d="laptop"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H4zM2 19h20"/></svg><span>Laptop</span></button><button data-d="tablet"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM11 18h2"/></svg><span>Tablet</span></button><button data-d="phone"><svg viewBox="0 0 24 24"><path d="M8 3h8v18H8zM11 18h2"/></svg><span>Phone</span></button><button data-d="both"><svg viewBox="0 0 24 24"><path d="M2 5h13v11H2zM17 8h5v12h-5z"/></svg><span>Side by side</span></button></div>
+    <div class="rt"><span id="dims"></span><button class="ic" id="rot" aria-label="Rotate the screen" title="Rotate (R)"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-15-3M4 4v4h4M4 13a8 8 0 0 0 15 3M20 20v-4h-4"/></svg></button><button class="ic" id="inf" aria-label="Details" title="Details (I)" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01"/></svg></button><button class="ic hb" id="lH" aria-label="Add to shortlist" title="Shortlist (F)"><svg viewBox="0 0 24 24"><path d="M12 20.500s-8-4.8-9.5-10C1.5 6.8 4 4 7 4c2.2 0 3.7 1.3 5 3 1.3-1.7 2.8-3 5-3 3 0 5.5 2.8 4.5 6.5-1.5 5.2-9.5 10-9.5 10z"/></svg></button><a class="ic" id="lO" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a><a class="cta" id="lD" download>Download</a><button class="ic" id="lX" aria-label="Close preview" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  </header>
+  <div class="pgs" id="pgs" role="tablist" aria-label="Pages"></div>
+  <div class="stage" id="stage"><div class="dv" id="dv"><div class="scr"><iframe id="fr" title="Template preview"></iframe><div class="ldr" id="ldr"><div class="lt" data-l="loop:ring"></div></div></div><button class="gr l" aria-label="Drag to resize"></button><button class="gr r" aria-label="Drag to resize"></button></div><div class="dv ph2" id="dv2" hidden><div class="scr"><iframe id="fr2" title="Template preview on a phone"></iframe></div></div></div>
+  <aside class="info" id="info" aria-label="Details"><h2 id="iN"></h2><p id="iG"></p><dl id="iD"></dl><h3>Palette</h3><div class="pal" id="iP"></div><h3>You might also like</h3><div class="rel" id="iR"></div><p class="keys"><kbd>←</kbd> <kbd>→</kbd> browse, <kbd>1</kbd> to <kbd>5</kbd> screen, <kbd>R</kbd> rotate, <kbd>F</kbd> shortlist, <kbd>Esc</kbd> close</p></aside>
+</div>
+
+<aside class="list" id="list" role="dialog" aria-modal="true" aria-label="Shortlist" hidden><header><h2>Shortlist</h2><button class="ic" id="listX" aria-label="Close shortlist"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="listB"></div></aside>
+<div class="veil" id="veil" hidden></div>
+<div class="say" id="say" role="status"><i class="tick" id="tick" aria-hidden="true"></i><span></span></div>
+
+<script src="assets/js/vendor/lottie_light.min.js" defer></script>
+<script src="assets/js/lottie-data.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/showcase.js" defer></script>
+</body>
+</html>
