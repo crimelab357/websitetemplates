@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" class="nav-m">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Foldhouse | Protein design platform</title>
+    <meta name="description" content="An open library of designed proteins." />
+    <meta name="author" content="CRIMELAB357" />
+    <meta name="theme-color" content="#f6f6f6" />
+    <meta property="og:title" content="Foldhouse | Protein design platform" />
+    <meta property="og:description" content="An open library of designed proteins." />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&amp;family=Public+Sans:ital,wght@0,300..700;1,300..700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="js/vendor/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body id="top">
+    <div class="loader" aria-hidden="true"><div class="lt" data-l="loop:bars"></div></div>
+    <div class="pt" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav nv-corners">
+      <a class="logo" href="#top" aria-label="Foldhouse, home"
+        ><svg class="mk" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16 2c0 8 6 14 14 14-8 0-14 6-14 14 0-8-6-14-14-14C10 16 16 10 16 2Z" /></svg
+        ><span>Foldhouse</span></a
+      >
+      <nav aria-label="Main">
+        <a href="#about">Our lab</a><a href="#services">Science</a><a href="#work">Pipeline</a><a href="#contact">Contact</a>
+      </nav>
+      <button class="bg-b" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+    </header>
+    <div class="ovl" aria-hidden="true">
+      <nav aria-label="Menu">
+        <a href="#about"><span>Our lab</span></a
+        ><a href="#services"><span>Science</span></a
+        ><a href="#work"><span>Pipeline</span></a
+        ><a href="#contact"><span>Contact</span></a
+        ><a href="#contact"><span>Talk to us</span></a>
+      </nav>
+      <figure><img src="img/01.webp" alt="Hope at Foldhouse" loading="lazy" decoding="async" /></figure>
+    </div>
+    <main id="main">
+      <section class="hero h-cover on-m">
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img
+                src="img/01-lg.webp"
+                srcset="img/01.webp 800w, img/01-lg.webp 1600w"
+                sizes="100vw"
+                alt="Hope at Foldhouse"
+                fetchpriority="high"
+              />
+              <div class="w">
+                <h1 class="h1">Two million <em>shapes</em></h1>
+                <p class="lead">An open library of designed proteins.</p>
+                <div class="btns"><a class="btn" href="#contact">Talk to us</a><a class="btn o" href="#work">See the science</a></div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <img
+                src="img/02-lg.webp"
+                srcset="img/02.webp 800w, img/02-lg.webp 1600w"
+                sizes="100vw"
+                alt="Protein at Foldhouse"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="w">
+                <p class="h1">Look</p>
+                <p class="lead">Living cells, filmed for weeks without disturbing them.</p>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <img
+                src="img/03-lg.webp"
+                srcset="img/03.webp 800w, img/03-lg.webp 1600w"
+                sizes="100vw"
+                alt="Cell at Foldhouse"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="w">
+                <p class="h1">Make</p>
+                <p class="lead">Proteins designed on Monday, tested by Friday.</p>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <img
+                src="img/04-lg.webp"
+                srcset="img/04.webp 800w, img/04-lg.webp 1600w"
+                sizes="100vw"
+                alt="Sequence at Foldhouse"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="w">
+                <p class="h1">Predict</p>
+                <p class="lead">Models that say what they do not know.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ui w">
+          <button class="pv" aria-label="Previous slide">
+            <svg
+              class="ico"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m12 19-7-7 7-7" />
+              <path d="M19 12H5" />
+            </svg></button
+          ><button class="nx" aria-label="Next slide">
+            <svg
+              class="ico"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+          <div class="bar"><i></i></div>
+          <span class="ct"><b>1</b> of 4</span>
+        </div>
+      </section>
+      <section class="s-tabs t-base" id="services">
+        <div class="w">
+          <header class="shd"><h2 class="h2" data-a="lines">How we work</h2></header>
+          <div class="tb" role="tablist">
+            <button role="tab" aria-selected="true" class="on">
+              <svg
+                class="ico"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m10 16 1.5 1.5" />
+                <path d="m14 8-1.5-1.5" />
+                <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" />
+                <path d="m16.5 10.5 1 1" />
+                <path d="m17 6-2.891-2.891" />
+                <path d="M2 15c6.667-6 13.333 0 20-6" />
+                <path d="m20 9 .891.891" />
+                <path d="M3.109 14.109 4 15" />
+                <path d="m6.5 12.5 1 1" />
+                <path d="m7 18 2.891 2.891" />
+                <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" /></svg
+              >Read</button
+            ><button role="tab" aria-selected="false" class="">
+              <svg
+                class="ico"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18h8" />
+                <path d="M3 22h18" />
+                <path d="M14 22a7 7 0 1 0 0-14h-1" />
+                <path d="M9 14h2" />
+                <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" />
+                <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg
+              >Look</button
+            ><button role="tab" aria-selected="false" class="">
+              <svg
+                class="ico"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+                <path d="M6.453 15h11.094" />
+                <path d="M8.5 2h7" /></svg
+              >Make</button
+            ><button role="tab" aria-selected="false" class="">
+              <svg
+                class="ico"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 13h4" />
+                <path d="M12 18h6a2 2 0 0 1 2 2v1" />
+                <path d="M12 8h8" />
+                <path d="M12 9a4.17 4.17 0 0 1-3 4" />
+                <path d="M16 8V5a2 2 0 0 1 2-2" />
+                <path d="M6 18a4 4 0 0 1-2-7.465" />
+                <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" />
+                <path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518" />
+                <path d="M15.5 13A0.5 0.5 0 1 1 16.5 13A0.5 0.5 0 1 1 15.5 13Z" />
+                <path d="M17.5 3A0.5 0.5 0 1 1 18.5 3A0.5 0.5 0 1 1 17.5 3Z" />
+                <path d="M19.5 21A0.5 0.5 0 1 1 20.5 21A0.5 0.5 0 1 1 19.5 21Z" />
+                <path d="M19.5 8A0.5 0.5 0 1 1 20.5 8A0.5 0.5 0 1 1 19.5 8Z" /></svg
+              >Predict
+            </button>
+          </div>
+          <div class="ps">
+            <div class="p on" role="tabpanel">
+              <img
+                src="img/05-lg.webp"
+                srcset="img/05.webp 800w, img/05-lg.webp 1600w"
+                sizes="100vw"
+                alt="Signal at Foldhouse"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="cd">
+                <h3>Read</h3>
+                <p>A genome in five hours, for the price of a pair of trainers.</p>
+                <a class="lnk" href="#services"
+                  >Science<svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </div>
+            <div class="p" role="tabpanel">
+              <img
+                src="img/06-lg.webp"
+                srcset="img/06.webp 800w, img/06-lg.webp 1600w"
+                sizes="100vw"
+                alt="Fold at Foldhouse"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="cd">
+                <h3>Look</h3>
+                <p>Living cells, filmed for weeks without disturbing them.</p>
+                <a class="lnk" href="#services"
+                  >Science<svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </div>
+            <div class="p" role="tabpanel">
+              <img
+                src="img/07-lg.webp"
+                srcset="img/07.webp 800w, img/07-lg.webp 1600w"
+                sizes="100vw"
+                alt="Hope at Foldhouse"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="cd">
+                <h3>Make</h3>
+                <p>Proteins designed on Monday, tested by Friday.</p>
+                <a class="lnk" href="#services"
+                  >Science<svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </div>
+            <div class="p" role="tabpanel">
+              <img
+                src="img/08-lg.webp"
+                srcset="img/08.webp 800w, img/08-lg.webp 1600w"
+                sizes="100vw"
+                alt="Protein at Foldhouse"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="cd">
+                <h3>Predict</h3>
+                <p>Models that say what they do not know.</p>
+                <a class="lnk" href="#services"
+                  >Science<svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="s-nums t-ink" id="about">
+        <div class="w gr">
+          <div><strong data-count="5" data-suf="h">5h</strong><span>to read a genome</span></div>
+          <div><strong data-count="4" data-suf="">4</strong><span>medicines on the way</span></div>
+          <div><strong data-count="100" data-suf="%">100%</strong><span>of results published</span></div>
+          <div><strong data-count="6" data-suf="">6</strong><span>patients on our board</span></div>
+        </div>
+      </section>
+      <section class="s-swap t-base">
+        <div class="w gr">
+          <div class="st">
+            <div class="fr">
+              <figure class="on"><img src="img/09.webp" alt="Cell at Foldhouse" loading="lazy" decoding="async" /></figure>
+              <figure class=""><img src="img/10.webp" alt="Sequence at Foldhouse" loading="lazy" decoding="async" /></figure>
+              <figure class=""><img src="img/11.webp" alt="Signal at Foldhouse" loading="lazy" decoding="async" /></figure>
+              <figure class=""><img src="img/12.webp" alt="Fold at Foldhouse" loading="lazy" decoding="async" /></figure>
+            </div>
+          </div>
+          <div class="ls">
+            <h2 class="h2" data-a="lines">Worth <em>a look</em></h2>
+            <article class="on">
+              <div class="lt" data-l="icon:microscope"></div>
+              <h3>Look</h3>
+              <p>Living cells, filmed for weeks without disturbing them.</p>
+            </article>
+            <article class="">
+              <div class="lt" data-l="icon:flask-conical"></div>
+              <h3>Make</h3>
+              <p>Proteins designed on Monday, tested by Friday.</p>
+            </article>
+            <article class="">
+              <div class="lt" data-l="icon:brain-circuit"></div>
+              <h3>Predict</h3>
+              <p>Models that say what they do not know.</p>
+            </article>
+            <article class="">
+              <div class="lt" data-l="icon:heart-pulse"></div>
+              <h3>Trial</h3>
+              <p>Small, careful, fast, with patients on the board.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="s-vwall t-alt" id="work">
+        <div class="w"><h2 class="h2" data-a="lines">Heard around here</h2></div>
+        <div class="rs">
+          <div class="r r0">
+            <div>
+              <figure>
+                <blockquote>They put me on the board, and then they changed the trial because of what I said.</blockquote>
+                <figcaption>
+                  <img src="img/face-1.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Miranda Cole</b>Patient director</span
+                  >
+                </figcaption>
+              </figure>
+              <figure>
+                <blockquote>They published the failure. I had never seen a company do that.</blockquote>
+                <figcaption>
+                  <img src="img/face-2.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Prof. Henrik Aas</b>Collaborator</span
+                  >
+                </figcaption>
+              </figure>
+              <figure>
+                <blockquote>Climbing the stairs is a small thing. It is not a small thing.</blockquote>
+                <figcaption>
+                  <img src="img/face-3.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Tomás Rivera</b>LM-04 participant</span
+                  >
+                </figcaption>
+              </figure>
+              <figure>
+                <blockquote>They put me on the board, and then they changed the trial because of what I said.</blockquote>
+                <figcaption>
+                  <img src="img/face-4.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Miranda Cole</b>Patient director</span
+                  >
+                </figcaption>
+              </figure>
+            </div>
+            <div aria-hidden="true">
+              <figure>
+                <blockquote>They put me on the board, and then they changed the trial because of what I said.</blockquote>
+                <figcaption>
+                  <img src="img/face-1.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Miranda Cole</b>Patient director</span
+                  >
+                </figcaption>
+              </figure>
+              <figure>
+                <blockquote>They published the failure. I had never seen a company do that.</blockquote>
+                <figcaption>
+                  <img src="img/face-2.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Prof. Henrik Aas</b>Collaborator</span
+                  >
+                </figcaption>
+              </figure>
+              <figure>
+                <blockquote>Climbing the stairs is a small thing. It is not a small thing.</blockquote>
+                <figcaption>
+                  <img src="img/face-3.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Tomás Rivera</b>LM-04 participant</span
+                  >
+                </figcaption>
+              </figure>
+              <figure>
+                <blockquote>They put me on the board, and then they changed the trial because of what I said.</blockquote>
+                <figcaption>
+                  <img src="img/face-4.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Miranda Cole</b>Patient director</span
+                  >
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="r r1">
+            <div>
+              <figure>
+                <blockquote>They published the failure. I had never seen a company do that.</blockquote>
+                <figcaption>
+                  <img src="img/face-5.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Prof. Henrik Aas</b>Collaborator</span
+                  >
+                </figcaption>
+              </figure>
+              <figure>
+                <blockquote>Climbing the stairs is a small thing. It is not a small thing.</blockquote>
+                <figcaption>
+                  <img src="img/face-6.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Tomás Rivera</b>LM-04 participant</span
+                  >
+                </figcaption>
+              </figure>
+              <figure>
+                <blockquote>They put me on the board, and then they changed the trial because of what I said.</blockquote>
+                <figcaption>
+                  <img src="img/face-7.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Miranda Cole</b>Patient director</span
+                  >
+                </figcaption>
+              </figure>
+              <figure>
+                <blockquote>They published the failure. I had never seen a company do that.</blockquote>
+                <figcaption>
+                  <img src="img/face-8.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Prof. Henrik Aas</b>Collaborator</span
+                  >
+                </figcaption>
+              </figure>
+            </div>
+            <div aria-hidden="true">
+              <figure>
+                <blockquote>They published the failure. I had never seen a company do that.</blockquote>
+                <figcaption>
+                  <img src="img/face-5.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Prof. Henrik Aas</b>Collaborator</span
+                  >
+                </figcaption>
+              </figure>
+              <figure>
+                <blockquote>Climbing the stairs is a small thing. It is not a small thing.</blockquote>
+                <figcaption>
+                  <img src="img/face-6.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Tomás Rivera</b>LM-04 participant</span
+                  >
+                </figcaption>
+              </figure>
+              <figure>
+                <blockquote>They put me on the board, and then they changed the trial because of what I said.</blockquote>
+                <figcaption>
+                  <img src="img/face-7.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Miranda Cole</b>Patient director</span
+                  >
+                </figcaption>
+              </figure>
+              <figure>
+                <blockquote>They published the failure. I had never seen a company do that.</blockquote>
+                <figcaption>
+                  <img src="img/face-8.webp" alt="Portrait" loading="lazy" decoding="async" width="160" height="160" /><span
+                    ><b>Prof. Henrik Aas</b>Collaborator</span
+                  >
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="s-plans t-base">
+        <div class="w">
+          <header class="shd"><h2 class="h2" data-a="lines">Three ways in</h2></header>
+          <div class="gr">
+            <div class="p" data-a="up">
+              <h3>Starter</h3>
+              <p>For getting going</p>
+              <strong>$19</strong>
+              <ul>
+                <li>
+                  <svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Read
+                </li>
+                <li>
+                  <svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Look
+                </li>
+                <li>
+                  <svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Make
+                </li>
+              </ul>
+              <a class="btn o" href="#contact">Talk to us</a>
+            </div>
+            <div class="p t-ink hot" data-a="up">
+              <h3>Standard</h3>
+              <p>What most people choose</p>
+              <strong>$49</strong>
+              <ul>
+                <li>
+                  <svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Read
+                </li>
+                <li>
+                  <svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Look
+                </li>
+                <li>
+                  <svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Make
+                </li>
+                <li>
+                  <svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Predict
+                </li>
+              </ul>
+              <a class="btn" href="#contact">Talk to us</a>
+            </div>
+            <div class="p" data-a="up">
+              <h3>Complete</h3>
+              <p>Everything, looked after</p>
+              <strong>$99</strong>
+              <ul>
+                <li>
+                  <svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Read
+                </li>
+                <li>
+                  <svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Look
+                </li>
+                <li>
+                  <svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Make
+                </li>
+                <li>
+                  <svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Predict
+                </li>
+                <li>
+                  <svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Trial
+                </li>
+              </ul>
+              <a class="btn o" href="#contact">Talk to us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="s-faq t-base">
+        <div class="w gr">
+          <div>
+            <h2 class="h2" data-a="lines">Good questions</h2>
+            <div class="lt" data-l="loop:star"></div>
+          </div>
+          <div>
+            <details open>
+              <summary>Is there a free trial?<i></i></summary>
+              <p>Yes, 14 days with every feature and no card needed.</p>
+            </details>
+            <details>
+              <summary>Can I cancel anytime?<i></i></summary>
+              <p>Yes, in two clicks. Your data stays available to export for 90 days.</p>
+            </details>
+            <details>
+              <summary>How do you keep data safe?<i></i></summary>
+              <p>Everything is encrypted in transit and at rest, and we are audited every year.</p>
+            </details>
+            <details>
+              <summary>Do you offer support?<i></i></summary>
+              <p>Real people answer every day, usually within the hour.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="s-ctabg t-base" id="contact">
+        <canvas class="bg" data-bg="helix" data-soft="c" aria-hidden="true"></canvas>
+        <div class="w">
+          <h2 class="h2" data-a="lines">Ask us <em>something hard</em></h2>
+          <p>Researchers, patients and curious people are all equally welcome.</p>
+          <form data-demo="You are on the list. Welcome.">
+            <input type="email" placeholder="you@example.com" aria-label="Email address" required /><button class="btn">Send papers</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="t-ink">
+      <div class="w">
+        <p class="big">Ask us something hard</p>
+        <a class="ml" href="mailto:hello@foldhouse.example">hello@foldhouse.example</a>
+        <nav aria-label="Footer">
+          <a href="#about">Our lab</a><a href="#services">Science</a><a href="#work">Pipeline</a><a href="#contact">Contact</a>
+        </nav>
+        <div class="bt">
+          <p>© <span data-y>2026</span> Foldhouse</p>
+          <p><a href="#">Privacy</a> <a href="#">Terms</a></p>
+          <p class="cr">Designed and built by <b>CRIMELAB357</b></p>
+        </div>
+      </div>
+    </footer>
+    <script src="js/vendor/jquery.min.js" defer></script>
+    <script src="js/vendor/gsap.min.js" defer></script>
+    <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="js/vendor/SplitText.min.js" defer></script>
+    <script src="js/vendor/lenis.min.js" defer></script>
+    <script src="js/vendor/lottie_light.min.js" defer></script>
+    <script src="js/vendor/swiper-bundle.min.js" defer></script>
+    <script src="js/lottie-data.js" defer></script>
+    <script src="js/scene.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
