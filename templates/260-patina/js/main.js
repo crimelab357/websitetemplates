@@ -301,28 +301,30 @@ jQuery(function ($) {
         );
       });
     })();
+    /* section: flow3d */
+    (() => {
+      if (!$('.s-flow').length) return;
+      $('.s-flow .swiper').each(
+        (_, e) =>
+          new Swiper(e, {
+            effect: 'coverflow',
+            centeredSlides: true,
+            slidesPerView: 'auto',
+            loop: true,
+            grabCursor: true,
+            initialSlide: 2,
+            speed: 900,
+            coverflowEffect: { rotate: 32, stretch: -20, depth: 190, modifier: 1, slideShadows: false },
+            autoplay: RM || STILL ? false : { delay: 2800, disableOnInteraction: false },
+          }),
+      );
+    })();
     /* section: faq */
     (() => {
       if (!$('.s-faq').length) return;
       $('.s-faq details').on('toggle', function () {
         if (this.open) $(this).siblings('details').prop('open', false);
       });
-    })();
-    /* section: ctabig */
-    (() => {
-      if (!$('.s-ctabig').length) return;
-      if (!RM && !STILL)
-        $('.s-ctabig .fr').each((_, f) =>
-          gsap.fromTo(
-            f,
-            { clipPath: 'inset(14% 12% 14% 12% round 40px)' },
-            {
-              clipPath: 'inset(0% 0% 0% 0% round 0px)',
-              ease: 'none',
-              scrollTrigger: { trigger: f, start: 'top 85%', end: 'top 10%', scrub: true },
-            },
-          ),
-        );
     })();
     /* section: rings */
     (() => {
@@ -364,41 +366,6 @@ jQuery(function ($) {
         $(s)
           .find('.pv')
           .on('click', () => go(-1));
-      });
-    })();
-    /* image viewer */
-    (() => {
-      $('[data-lb]').each((_, g) => {
-        const a = $(g).find('[data-full]');
-        let i = 0,
-          l;
-        const mk = () => {
-          l = $(
-            '<div class="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><header><span></span><button class="x" aria-label="Close">×</button></header><figure><img alt=""></figure><footer><button class="p" aria-label="Previous">←</button><b></b><button class="n" aria-label="Next">→</button></footer></div>',
-          ).appendTo('body');
-          l.find('.x').on('click', () => l.removeClass('on'));
-          l.find('.p').on('click', () => go(i - 1));
-          l.find('.n').on('click', () => go(i + 1));
-          $(document).on('keydown', (e) => {
-            if (!l.hasClass('on')) return;
-            if (e.key === 'Escape') l.removeClass('on');
-            if (e.key === 'ArrowRight') go(i + 1);
-            if (e.key === 'ArrowLeft') go(i - 1);
-          });
-        };
-        const go = (k) => {
-          i = (k + a.length) % a.length;
-          const e = a.eq(i);
-          l.find('img').attr({ src: e.find('img').attr('src'), alt: e.find('img').attr('alt') });
-          gsap.fromTo(l.find('img'), { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'expo.out' });
-          l.find('b').text(e.find('span').text());
-          l.find('header span').text(i + 1 + ' / ' + a.length);
-        };
-        a.on('click', function () {
-          if (!l) mk();
-          go(a.index(this));
-          l.addClass('on').find('.x').trigger('focus');
-        });
       });
     })();
     /* bag */
@@ -482,7 +449,7 @@ jQuery(function ($) {
     window.__ready = 1;
   };
   const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1600))]);
-  if (STILL || RM) {
+  if (STILL || RM || !$('.loader').length) {
     $('.loader').remove();
     fonts.then(start);
   } else {

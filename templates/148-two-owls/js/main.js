@@ -266,72 +266,94 @@ jQuery(function ($) {
           .to('.h-knock .af', { opacity: 1, duration: 0.2 }, 0.9);
       }
     })();
-    /* section: scrub */
+    /* section: wheel */
     (() => {
-      if (!$('.s-scrub').length) return;
-      $('[data-scrub]').each((i, e) => {
-        if (STILL || RM) return;
-        const s = SplitText.create(e, { type: 'words' });
-        gsap.fromTo(
-          s.words,
-          { opacity: 0.14 },
-          { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: e, start: 'top 82%', end: 'bottom 45%', scrub: 0.4 } },
-        );
-      });
-    })();
-    /* section: tabs */
-    (() => {
-      if (!$('.s-tabs').length) return;
-      $('.s-tabs').each((_, s) => {
-        const b = $(s).find('.tb button'),
-          p = $(s).find('.p');
-        let i = 0;
-        b.on('click', function () {
-          const k = b.index(this);
-          if (k === i) return;
-          p.removeClass('was').eq(i).addClass('was').removeClass('on');
-          p.eq(k).addClass('on');
-          b.removeClass('on').attr('aria-selected', false).eq(k).addClass('on').attr('aria-selected', true);
-          i = k;
-        });
-      });
-    })();
-    /* section: drag */
-    (() => {
-      if (!$('.s-drag').length) return;
-      $('.s-drag .tr').each((_, t) => {
-        let d = null,
-          v = 0;
-        $(t).on('pointerdown', (e) => {
-          if (e.pointerType !== 'mouse') return;
-          d = e.clientX;
-          v = 0;
-          $(t).addClass('dr');
-        });
-        $(window)
-          .on('pointermove', (e) => {
-            if (d === null) return;
-            v = d - e.clientX;
-            d = e.clientX;
-            t.scrollLeft += v;
-          })
-          .on('pointerup', () => {
-            if (d === null) return;
-            d = null;
-            $(t).removeClass('dr');
-            const k = () => {
-              v *= 0.94;
-              t.scrollLeft += v;
-              if (Math.abs(v) > 0.4) requestAnimationFrame(k);
-            };
-            k();
+      if (!$('.s-wheel').length) return;
+      $('.s-wheel').each((_, s) => {
+        const c = $(s).find('.ci'),
+          b = c.children(),
+          t = $(s).find('.ts>div');
+        let i = 0,
+          r = 0,
+          tm;
+        const pl = () => {
+          const R = c.width() / 2;
+          b.each((k, e) => {
+            const a = k * 60 - 60 + r;
+            gsap.set(e, { x: Math.cos(a * 0.01745) * R, y: Math.sin(a * 0.01745) * R });
           });
-        if (!RM && !STILL)
-          gsap.fromTo(
-            t,
-            { x: innerWidth * 0.12 },
-            { x: 0, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'bottom top', scrub: 0.8 } },
+        };
+        const o = { r: 0 };
+        const go = (k) => {
+          let d = ((i - k) * 60) % 360;
+          if (d > 180) d -= 360;
+          if (d < -180) d += 360;
+          i = k;
+          b.removeClass('on').eq(k).addClass('on');
+          t.removeClass('on').eq(k).addClass('on');
+          gsap.to(o, {
+            r: o.r + d,
+            duration: 1.1,
+            ease: 'expo.out',
+            onUpdate() {
+              r = o.r;
+              pl();
+            },
+          });
+        };
+        pl();
+        $(window).on('resize', pl);
+        b.on('click', function () {
+          clearInterval(tm);
+          go(b.index(this));
+        });
+        if (!RM && !STILL) tm = setInterval(() => go((i + 1) % 6), 3200);
+      });
+    })();
+    /* section: columns */
+    (() => {
+      if (!$('.s-cols').length) return;
+      if (!RM && !STILL)
+        $('.s-cols').each((_, s) => {
+          [-260, 220, -420].forEach((y, i) =>
+            gsap.fromTo(
+              $(s).find('.c' + i),
+              { y: -y * 0.35 },
+              { y, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } },
+            ),
           );
+        });
+    })();
+    /* section: voice */
+    (() => {
+      if (!$('.s-voice').length) return;
+      $('.s-voice').each((_, s) => {
+        const q = $(s).find('blockquote');
+        let i = 0;
+        const go = (d) => {
+          i = (i + d + q.length) % q.length;
+          q.removeClass('on').eq(i).addClass('on');
+          if (RM || STILL) return;
+          const p = q.eq(i).find('p')[0];
+          const t = SplitText.create(p, { type: 'words', aria: 'none' });
+          gsap.from(t.words, {
+            opacity: 0,
+            y: 26,
+            filter: 'blur(8px)',
+            stagger: 0.022,
+            duration: 0.7,
+            ease: 'power3.out',
+            onComplete() {
+              t.revert();
+            },
+          });
+        };
+        $(s)
+          .find('.nx')
+          .on('click', () => go(1));
+        $(s)
+          .find('.pv')
+          .on('click', () => go(-1));
       });
     })();
     /* section: booking */
@@ -394,38 +416,6 @@ jQuery(function ($) {
         dr();
       });
     })();
-    /* section: voice */
-    (() => {
-      if (!$('.s-voice').length) return;
-      $('.s-voice').each((_, s) => {
-        const q = $(s).find('blockquote');
-        let i = 0;
-        const go = (d) => {
-          i = (i + d + q.length) % q.length;
-          q.removeClass('on').eq(i).addClass('on');
-          if (RM || STILL) return;
-          const p = q.eq(i).find('p')[0];
-          const t = SplitText.create(p, { type: 'words', aria: 'none' });
-          gsap.from(t.words, {
-            opacity: 0,
-            y: 26,
-            filter: 'blur(8px)',
-            stagger: 0.022,
-            duration: 0.7,
-            ease: 'power3.out',
-            onComplete() {
-              t.revert();
-            },
-          });
-        };
-        $(s)
-          .find('.nx')
-          .on('click', () => go(1));
-        $(s)
-          .find('.pv')
-          .on('click', () => go(-1));
-      });
-    })();
     /* section: faq */
     (() => {
       if (!$('.s-faq').length) return;
@@ -433,22 +423,43 @@ jQuery(function ($) {
         if (this.open) $(this).siblings('details').prop('open', false);
       });
     })();
-    /* section: fan */
+    /* section: drag */
     (() => {
-      if (!$('.s-fan').length) return;
-      if (!RM && !STILL)
-        $('.s-fan .fn').each((_, f) =>
-          gsap.from($(f).children(), {
-            rotation: 0,
-            y: 200,
-            opacity: 0,
-            duration: 1.4,
-            stagger: 0.06,
-            ease: 'expo.out',
-            clearProps: 'all',
-            scrollTrigger: { trigger: f, start: 'top 78%' },
-          }),
-        );
+      if (!$('.s-drag').length) return;
+      $('.s-drag .tr').each((_, t) => {
+        let d = null,
+          v = 0;
+        $(t).on('pointerdown', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          d = e.clientX;
+          v = 0;
+          $(t).addClass('dr');
+        });
+        $(window)
+          .on('pointermove', (e) => {
+            if (d === null) return;
+            v = d - e.clientX;
+            d = e.clientX;
+            t.scrollLeft += v;
+          })
+          .on('pointerup', () => {
+            if (d === null) return;
+            d = null;
+            $(t).removeClass('dr');
+            const k = () => {
+              v *= 0.94;
+              t.scrollLeft += v;
+              if (Math.abs(v) > 0.4) requestAnimationFrame(k);
+            };
+            k();
+          });
+        if (!RM && !STILL)
+          gsap.fromTo(
+            t,
+            { x: innerWidth * 0.12 },
+            { x: 0, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'bottom top', scrub: 0.8 } },
+          );
+      });
     })();
   };
   const start = () => {
@@ -459,7 +470,7 @@ jQuery(function ($) {
     window.__ready = 1;
   };
   const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1600))]);
-  if (STILL || RM) {
+  if (STILL || RM || !$('.loader').length) {
     $('.loader').remove();
     fonts.then(start);
   } else {

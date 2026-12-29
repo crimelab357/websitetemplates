@@ -266,62 +266,46 @@ jQuery(function ($) {
           .to('.h-knock .af', { opacity: 1, duration: 0.2 }, 0.9);
       }
     })();
-    /* section: wheel */
+    /* section: rows */
     (() => {
-      if (!$('.s-wheel').length) return;
-      $('.s-wheel').each((_, s) => {
-        const c = $(s).find('.ci'),
-          b = c.children(),
-          t = $(s).find('.ts>div');
-        let i = 0,
-          r = 0,
-          tm;
-        const pl = () => {
-          const R = c.width() / 2;
-          b.each((k, e) => {
-            const a = k * 60 - 60 + r;
-            gsap.set(e, { x: Math.cos(a * 0.01745) * R, y: Math.sin(a * 0.01745) * R });
-          });
-        };
-        const o = { r: 0 };
-        const go = (k) => {
-          let d = ((i - k) * 60) % 360;
-          if (d > 180) d -= 360;
-          if (d < -180) d += 360;
-          i = k;
-          b.removeClass('on').eq(k).addClass('on');
-          t.removeClass('on').eq(k).addClass('on');
-          gsap.to(o, {
-            r: o.r + d,
-            duration: 1.1,
-            ease: 'expo.out',
-            onUpdate() {
-              r = o.r;
-              pl();
-            },
-          });
-        };
-        pl();
-        $(window).on('resize', pl);
-        b.on('click', function () {
-          clearInterval(tm);
-          go(b.index(this));
+      if (!$('.s-rows').length) return;
+      $('.s-rows li a').on('mousemove', function (e) {
+        const r = this.getBoundingClientRect();
+        gsap.to($(this).find('.fl'), {
+          x: (e.clientX - r.left - r.width * 0.46) * 0.35,
+          rotation: (e.movementX || 0) * 0.7,
+          duration: 0.9,
+          ease: 'expo.out',
         });
-        if (!RM && !STILL) tm = setInterval(() => go((i + 1) % 6), 3200);
       });
     })();
-    /* section: stack */
+    /* section: swap */
     (() => {
-      if (!$('.s-stack').length) return;
-      if (!RM && !STILL)
-        $('.s-stack article').each((i, e) => {
-          if (i < 3)
-            gsap.to(e, {
-              scale: 0.91 + 0.02 * i,
-              ease: 'none',
-              scrollTrigger: { trigger: $('.s-stack article')[i + 1], start: 'top bottom', end: 'top 15%', scrub: true },
-            });
-        });
+      if (!$('.s-swap').length) return;
+      $('.s-swap').each((_, s) => {
+        const a = $(s).find('article'),
+          f = $(s).find('figure');
+        a.each((i, e) =>
+          ScrollTrigger.create({
+            trigger: e,
+            start: 'top 60%',
+            end: 'bottom 60%',
+            onToggle(t) {
+              if (t.isActive) {
+                a.removeClass('on').eq(i).addClass('on');
+                f.each((k, z) => $(z).toggleClass('on', k <= i));
+              }
+            },
+          }),
+        );
+      });
+    })();
+    /* section: faq */
+    (() => {
+      if (!$('.s-faq').length) return;
+      $('.s-faq details').on('toggle', function () {
+        if (this.open) $(this).siblings('details').prop('open', false);
+      });
     })();
     /* section: voice */
     (() => {
@@ -353,13 +337,6 @@ jQuery(function ($) {
         $(s)
           .find('.pv')
           .on('click', () => go(-1));
-      });
-    })();
-    /* section: faq */
-    (() => {
-      if (!$('.s-faq').length) return;
-      $('.s-faq details').on('toggle', function () {
-        if (this.open) $(this).siblings('details').prop('open', false);
       });
     })();
     /* section: accord */
@@ -431,7 +408,7 @@ jQuery(function ($) {
     window.__ready = 1;
   };
   const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1600))]);
-  if (STILL || RM) {
+  if (STILL || RM || !$('.loader').length) {
     $('.loader').remove();
     fonts.then(start);
   } else {

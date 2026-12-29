@@ -266,17 +266,113 @@ jQuery(function ($) {
           .to('.h-knock .af', { opacity: 1, duration: 0.2 }, 0.9);
       }
     })();
-    /* section: gzoom */
+    /* section: scrub */
     (() => {
-      if (!$('.s-gz').length) return;
-      if (!RM && !STILL)
-        $('.s-gz').each((_, s) => {
-          gsap
-            .timeline({ scrollTrigger: { trigger: s, start: 'top top', end: '+=110%', pin: $(s).find('.pin')[0], scrub: 0.5 } })
-            .from($(s).find('.gr'), { scale: 3.12, ease: 'power1.inOut' }, 0)
-            .fromTo($(s).find('.ov'), { autoAlpha: 1 }, { autoAlpha: 0, scale: 0.7, duration: 0.32 }, 0);
+      if (!$('.s-scrub').length) return;
+      $('[data-scrub]').each((i, e) => {
+        if (STILL || RM) return;
+        const s = SplitText.create(e, { type: 'words' });
+        gsap.fromTo(
+          s.words,
+          { opacity: 0.14 },
+          { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: e, start: 'top 82%', end: 'bottom 45%', scrub: 0.4 } },
+        );
+      });
+    })();
+    /* section: booking */
+    (() => {
+      if (!$('.s-book').length) return;
+      $('.s-book').each((_, s) => {
+        const q = (k) => $(s).find(k),
+          n = new Date();
+        let y = n.getFullYear(),
+          m = n.getMonth(),
+          d = null,
+          t = null;
+        const up = () => {
+          if (d)
+            q('.sm').text(
+              d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + (t ? ' at ' + t : '. Now pick a time.'),
+            );
+          q('.go').prop('disabled', !(d && t));
+        };
+        const dr = () => {
+          q('.hd2 b').text(new Date(y, m).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }));
+          const b = q('.dy').empty(),
+            f = (new Date(y, m, 1).getDay() + 6) % 7,
+            l = new Date(y, m + 1, 0).getDate();
+          for (let i = 0; i < f; i++) b.append('<span></span>');
+          for (let i = 1; i <= l; i++) {
+            const D = new Date(y, m, i);
+            $('<button type="button">')
+              .text(i)
+              .prop('disabled', D < new Date(n.getFullYear(), n.getMonth(), n.getDate()))
+              .on('click', function () {
+                b.children().removeClass('on');
+                $(this).addClass('on');
+                d = D;
+                up();
+              })
+              .appendTo(b);
+          }
+        };
+        q('.pm').on('click', () => {
+          if (--m < 0) {
+            m = 11;
+            y--;
+          }
+          dr();
         });
-      if (STILL) $('.s-gz .ov').hide();
+        q('.nm').on('click', () => {
+          if (++m > 11) {
+            m = 0;
+            y++;
+          }
+          dr();
+        });
+        q('.tm button').on('click', function () {
+          q('.tm button').removeClass('on');
+          t = $(this).addClass('on').text();
+          up();
+        });
+        q('.go').on('click', () => toast('Requested: ' + q('.sm').text()));
+        dr();
+      });
+    })();
+    /* image viewer */
+    (() => {
+      $('[data-lb]').each((_, g) => {
+        const a = $(g).find('[data-full]');
+        let i = 0,
+          l;
+        const mk = () => {
+          l = $(
+            '<div class="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><header><span></span><button class="x" aria-label="Close">×</button></header><figure><img alt=""></figure><footer><button class="p" aria-label="Previous">←</button><b></b><button class="n" aria-label="Next">→</button></footer></div>',
+          ).appendTo('body');
+          l.find('.x').on('click', () => l.removeClass('on'));
+          l.find('.p').on('click', () => go(i - 1));
+          l.find('.n').on('click', () => go(i + 1));
+          $(document).on('keydown', (e) => {
+            if (!l.hasClass('on')) return;
+            if (e.key === 'Escape') l.removeClass('on');
+            if (e.key === 'ArrowRight') go(i + 1);
+            if (e.key === 'ArrowLeft') go(i - 1);
+          });
+        };
+        const go = (k) => {
+          i = (k + a.length) % a.length;
+          const e = a.eq(i);
+          l.find('img').attr({ src: e.find('img').attr('src'), alt: e.find('img').attr('alt') });
+          gsap.fromTo(l.find('img'), { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'expo.out' });
+          l.find('b').text(e.find('span').text());
+          l.find('header span').text(i + 1 + ' / ' + a.length);
+        };
+        a.on('click', function () {
+          if (!l) mk();
+          go(a.index(this));
+          l.addClass('on').find('.x').trigger('focus');
+        });
+      });
     })();
   };
   const start = () => {
@@ -287,7 +383,7 @@ jQuery(function ($) {
     window.__ready = 1;
   };
   const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1600))]);
-  if (STILL || RM) {
+  if (STILL || RM || !$('.loader').length) {
     $('.loader').remove();
     fonts.then(start);
   } else {

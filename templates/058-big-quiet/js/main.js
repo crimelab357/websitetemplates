@@ -266,6 +266,37 @@ jQuery(function ($) {
           .to('.h-knock .af', { opacity: 1, duration: 0.2 }, 0.9);
       }
     })();
+    /* section: scrub */
+    (() => {
+      if (!$('.s-scrub').length) return;
+      $('[data-scrub]').each((i, e) => {
+        if (STILL || RM) return;
+        const s = SplitText.create(e, { type: 'words' });
+        gsap.fromTo(
+          s.words,
+          { opacity: 0.14 },
+          { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: e, start: 'top 82%', end: 'bottom 45%', scrub: 0.4 } },
+        );
+      });
+    })();
+    /* section: timetable */
+    (() => {
+      if (!$('.s-time').length) return;
+      $('.s-time').each((_, s) => {
+        const b = $(s).find('.ds button'),
+          r = $(s).find('.r');
+        const go = (k) => {
+          b.removeClass('on').eq(k).addClass('on');
+          r.each((i, e) => $(e).toggle($(e).attr('data-d').split(' ').includes(String(k))));
+          if (!RM && !STILL)
+            gsap.from(r.filter(':visible'), { y: 24, opacity: 0, stagger: 0.05, duration: 0.6, ease: 'expo.out', clearProps: 'all' });
+        };
+        b.on('click', function () {
+          go(b.index(this));
+        });
+        r.each((i, e) => $(e).toggle($(e).attr('data-d').split(' ').includes('0')));
+      });
+    })();
     /* section: fan */
     (() => {
       if (!$('.s-fan').length) return;
@@ -300,6 +331,22 @@ jQuery(function ($) {
         if (this.open) $(this).siblings('details').prop('open', false);
       });
     })();
+    /* section: ctabig */
+    (() => {
+      if (!$('.s-ctabig').length) return;
+      if (!RM && !STILL)
+        $('.s-ctabig .fr').each((_, f) =>
+          gsap.fromTo(
+            f,
+            { clipPath: 'inset(14% 12% 14% 12% round 40px)' },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 0px)',
+              ease: 'none',
+              scrollTrigger: { trigger: f, start: 'top 85%', end: 'top 10%', scrub: true },
+            },
+          ),
+        );
+    })();
   };
   const start = () => {
     fit();
@@ -309,7 +356,7 @@ jQuery(function ($) {
     window.__ready = 1;
   };
   const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1600))]);
-  if (STILL || RM) {
+  if (STILL || RM || !$('.loader').length) {
     $('.loader').remove();
     fonts.then(start);
   } else {

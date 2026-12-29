@@ -278,22 +278,48 @@ jQuery(function ($) {
         });
       if (STILL) $('.s-gz .ov').hide();
     })();
-    /* section: accord */
+    /* section: wheel */
     (() => {
-      if (!$('.s-accord').length) return;
-      $('.s-accord').each((_, s) => {
-        const i = $(s).find('.i'),
-          f = $(s).find('figure');
-        i.find('button').on('click', function () {
-          const k = i.index($(this).parent());
-          i.each((j, e) => {
-            $(e)
-              .toggleClass('on', j === k)
-              .find('button')
-              .attr('aria-expanded', j === k);
+      if (!$('.s-wheel').length) return;
+      $('.s-wheel').each((_, s) => {
+        const c = $(s).find('.ci'),
+          b = c.children(),
+          t = $(s).find('.ts>div');
+        let i = 0,
+          r = 0,
+          tm;
+        const pl = () => {
+          const R = c.width() / 2;
+          b.each((k, e) => {
+            const a = k * 60 - 60 + r;
+            gsap.set(e, { x: Math.cos(a * 0.01745) * R, y: Math.sin(a * 0.01745) * R });
           });
-          f.removeClass('on').eq(k).addClass('on');
+        };
+        const o = { r: 0 };
+        const go = (k) => {
+          let d = ((i - k) * 60) % 360;
+          if (d > 180) d -= 360;
+          if (d < -180) d += 360;
+          i = k;
+          b.removeClass('on').eq(k).addClass('on');
+          t.removeClass('on').eq(k).addClass('on');
+          gsap.to(o, {
+            r: o.r + d,
+            duration: 1.1,
+            ease: 'expo.out',
+            onUpdate() {
+              r = o.r;
+              pl();
+            },
+          });
+        };
+        pl();
+        $(window).on('resize', pl);
+        b.on('click', function () {
+          clearInterval(tm);
+          go(b.index(this));
         });
+        if (!RM && !STILL) tm = setInterval(() => go((i + 1) % 6), 3200);
       });
     })();
     /* section: ctabig */
@@ -321,7 +347,7 @@ jQuery(function ($) {
     window.__ready = 1;
   };
   const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1600))]);
-  if (STILL || RM) {
+  if (STILL || RM || !$('.loader').length) {
     $('.loader').remove();
     fonts.then(start);
   } else {

@@ -266,36 +266,30 @@ jQuery(function ($) {
           .to('.h-knock .af', { opacity: 1, duration: 0.2 }, 0.9);
       }
     })();
-    /* section: rings */
+    /* section: path */
     (() => {
-      if (!$('.s-rings').length) return;
+      if (!$('.s-path').length) return;
       if (!RM && !STILL)
-        gsap.utils
-          .toArray('.s-rings .v')
-          .forEach((e) =>
-            gsap.from(e, { strokeDashoffset: 100, duration: 2, ease: 'expo.out', scrollTrigger: { trigger: e, start: 'top 85%' } }),
+        gsap.utils.toArray('.s-path').forEach((s) => {
+          const p = s.querySelector('path');
+          gsap.fromTo(
+            p,
+            { strokeDasharray: 1, strokeDashoffset: 1 },
+            {
+              strokeDashoffset: 0,
+              ease: 'none',
+              scrollTrigger: { trigger: s.querySelector('.gr'), start: 'top 80%', end: 'top 20%', scrub: 0.6 },
+            },
           );
-    })();
-    /* section: steps */
-    (() => {
-      if (!$('.s-steps').length) return;
-      if (!RM && !STILL)
-        gsap.utils
-          .toArray('.s-steps ol')
-          .forEach((l) =>
-            gsap.fromTo(
-              l,
-              { '--p': 0 },
-              { '--p': 1, ease: 'none', scrollTrigger: { trigger: l, start: 'top 65%', end: 'bottom 65%', scrub: true } },
-            ),
-          );
-    })();
-    /* section: faq */
-    (() => {
-      if (!$('.s-faq').length) return;
-      $('.s-faq details').on('toggle', function () {
-        if (this.open) $(this).siblings('details').prop('open', false);
-      });
+          gsap.from(s.querySelectorAll('.s'), {
+            y: 60,
+            opacity: 0,
+            stagger: 0.16,
+            duration: 1,
+            ease: 'expo.out',
+            scrollTrigger: { trigger: s.querySelector('.gr'), start: 'top 62%' },
+          });
+        });
     })();
     /* section: voice */
     (() => {
@@ -329,6 +323,13 @@ jQuery(function ($) {
           .on('click', () => go(-1));
       });
     })();
+    /* section: faq */
+    (() => {
+      if (!$('.s-faq').length) return;
+      $('.s-faq details').on('toggle', function () {
+        if (this.open) $(this).siblings('details').prop('open', false);
+      });
+    })();
     /* section: fan */
     (() => {
       if (!$('.s-fan').length) return;
@@ -355,7 +356,7 @@ jQuery(function ($) {
     window.__ready = 1;
   };
   const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1600))]);
-  if (STILL || RM) {
+  if (STILL || RM || !$('.loader').length) {
     $('.loader').remove();
     fonts.then(start);
   } else {

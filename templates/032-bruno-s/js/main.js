@@ -266,19 +266,6 @@ jQuery(function ($) {
           .to('.h-knock .af', { opacity: 1, duration: 0.2 }, 0.9);
       }
     })();
-    /* section: scrub */
-    (() => {
-      if (!$('.s-scrub').length) return;
-      $('[data-scrub]').each((i, e) => {
-        if (STILL || RM) return;
-        const s = SplitText.create(e, { type: 'words' });
-        gsap.fromTo(
-          s.words,
-          { opacity: 0.14 },
-          { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: e, start: 'top 82%', end: 'bottom 45%', scrub: 0.4 } },
-        );
-      });
-    })();
     /* section: flow3d */
     (() => {
       if (!$('.s-flow').length) return;
@@ -334,6 +321,19 @@ jQuery(function ($) {
             },
           ),
         );
+    })();
+    /* section: scrub */
+    (() => {
+      if (!$('.s-scrub').length) return;
+      $('[data-scrub]').each((i, e) => {
+        if (STILL || RM) return;
+        const s = SplitText.create(e, { type: 'words' });
+        gsap.fromTo(
+          s.words,
+          { opacity: 0.14 },
+          { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: e, start: 'top 82%', end: 'bottom 45%', scrub: 0.4 } },
+        );
+      });
     })();
     /* section: voice */
     (() => {
@@ -473,7 +473,7 @@ jQuery(function ($) {
     window.__ready = 1;
   };
   const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1600))]);
-  if (STILL || RM) {
+  if (STILL || RM || !$('.loader').length) {
     $('.loader').remove();
     fonts.then(start);
   } else {

@@ -266,19 +266,35 @@ jQuery(function ($) {
           .to('.h-knock .af', { opacity: 1, duration: 0.2 }, 0.9);
       }
     })();
-    /* section: columns */
+    /* section: stack */
     (() => {
-      if (!$('.s-cols').length) return;
+      if (!$('.s-stack').length) return;
       if (!RM && !STILL)
-        $('.s-cols').each((_, s) => {
-          [-260, 220, -420].forEach((y, i) =>
-            gsap.fromTo(
-              $(s).find('.c' + i),
-              { y: -y * 0.35 },
-              { y, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } },
-            ),
-          );
+        $('.s-stack article').each((i, e) => {
+          if (i < 3)
+            gsap.to(e, {
+              scale: 0.91 + 0.02 * i,
+              ease: 'none',
+              scrollTrigger: { trigger: $('.s-stack article')[i + 1], start: 'top bottom', end: 'top 15%', scrub: true },
+            });
         });
+    })();
+    /* section: fan */
+    (() => {
+      if (!$('.s-fan').length) return;
+      if (!RM && !STILL)
+        $('.s-fan .fn').each((_, f) =>
+          gsap.from($(f).children(), {
+            rotation: 0,
+            y: 200,
+            opacity: 0,
+            duration: 1.4,
+            stagger: 0.06,
+            ease: 'expo.out',
+            clearProps: 'all',
+            scrollTrigger: { trigger: f, start: 'top 78%' },
+          }),
+        );
     })();
     /* section: voice */
     (() => {
@@ -312,66 +328,6 @@ jQuery(function ($) {
           .on('click', () => go(-1));
       });
     })();
-    /* section: booking */
-    (() => {
-      if (!$('.s-book').length) return;
-      $('.s-book').each((_, s) => {
-        const q = (k) => $(s).find(k),
-          n = new Date();
-        let y = n.getFullYear(),
-          m = n.getMonth(),
-          d = null,
-          t = null;
-        const up = () => {
-          if (d)
-            q('.sm').text(
-              d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + (t ? ' at ' + t : '. Now pick a time.'),
-            );
-          q('.go').prop('disabled', !(d && t));
-        };
-        const dr = () => {
-          q('.hd2 b').text(new Date(y, m).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }));
-          const b = q('.dy').empty(),
-            f = (new Date(y, m, 1).getDay() + 6) % 7,
-            l = new Date(y, m + 1, 0).getDate();
-          for (let i = 0; i < f; i++) b.append('<span></span>');
-          for (let i = 1; i <= l; i++) {
-            const D = new Date(y, m, i);
-            $('<button type="button">')
-              .text(i)
-              .prop('disabled', D < new Date(n.getFullYear(), n.getMonth(), n.getDate()))
-              .on('click', function () {
-                b.children().removeClass('on');
-                $(this).addClass('on');
-                d = D;
-                up();
-              })
-              .appendTo(b);
-          }
-        };
-        q('.pm').on('click', () => {
-          if (--m < 0) {
-            m = 11;
-            y--;
-          }
-          dr();
-        });
-        q('.nm').on('click', () => {
-          if (++m > 11) {
-            m = 0;
-            y++;
-          }
-          dr();
-        });
-        q('.tm button').on('click', function () {
-          q('.tm button').removeClass('on');
-          t = $(this).addClass('on').text();
-          up();
-        });
-        q('.go').on('click', () => toast('Requested: ' + q('.sm').text()));
-        dr();
-      });
-    })();
   };
   const start = () => {
     fit();
@@ -381,7 +337,7 @@ jQuery(function ($) {
     window.__ready = 1;
   };
   const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1600))]);
-  if (STILL || RM) {
+  if (STILL || RM || !$('.loader').length) {
     $('.loader').remove();
     fonts.then(start);
   } else {
